@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSCAD lernen</title>
+<!-- VERSION bei jeder Änderung an allen drei Stellen erhöhen -->
+<link rel="stylesheet" href="style.css?v=2026-11-29c">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="kopf">
+  <span class="logo"><b>[ ]</b> openscad_lernen</span>
+  <nav id="lektionen" aria-label="Lektionen"></nav>
+</header>
+<div class="spalten">
+  <section id="erklaerung" class="spalte" aria-label="Erklärung"></section>
+  <section id="mitte" class="spalte" aria-label="Modell">
+    <div class="werkzeug">
+      <button data-blick="schraeg">schräg</button>
+      <button data-blick="oben">von oben</button>
+      <button data-blick="vorn">von vorn</button>
+      <button data-blick="rechts">von rechts</button>
+      <button data-blick="passend" title="Modell wieder ganz ins Bild holen">einpassen</button>
+      <label id="zielschalter"><input type="checkbox" id="zielan" checked> Ziel zeigen</label>
+      <span class="platz"></span>
+      <span class="legende" id="legende"></span>
+    </div>
+    <div id="ansicht"><div id="hinweis3d">OpenSCAD wird geladen …<br><small>beim ersten Mal ca. 11 MB, danach geht's schneller</small></div><div id="rechnet">rechnet …</div></div>
+  </section>
+  <section id="codespalte" class="spalte" aria-label="Code">
+    <div class="reiter"><b>dein_code.scad</b><span><kbd>F5</kbd> ausführen</span></div>
+    <div class="editor">
+      <div class="nr" id="nr">1</div>
+      <div class="feld"><pre id="farbe" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code"></textarea></div>
+    </div>
+    <div class="leiste">
+      <button class="knopf" id="ausfuehren">▶ ausführen</button>
+      <button class="knopf leise" id="zuruecksetzen" title="Code auf den Anfang dieses Schritts zurücksetzen">zurücksetzen</button>
+    </div>
+    <div class="ausgabe" id="ausgabe"><span class="leise">Hier stehen Meldungen von OpenSCAD.</span></div>
+  </section>
+</div>
+<script src="kurs.js?v=2026-11-29c"></script>
+<script src="app.js?v=2026-11-29c"></script>
+<script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  const ladeOpenSCAD = () => import("https://cdn.jsdelivr.net/npm/openscad-wasm-prebuilt@1.2.0/dist/openscad.js");
+  window.appStart({ THREE, OrbitControls, ladeOpenSCAD });
+</script>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+</body>
+</html>
